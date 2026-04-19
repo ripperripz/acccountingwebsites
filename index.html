@@ -1,0 +1,3893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brand Concepts — Four Design Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- All four brand fonts loaded once -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif&family=Space+Grotesk:wght@300;400;500;600;700&family=Neue+Haas+Grotesk&family=DM+Serif+Display&family=Archivo:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================
+     TAB SWITCHER — outside any brand system
+     ============================================ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; overflow-x: hidden; }
+  body { font-family: 'Inter', sans-serif; background: #0a0a0a; }
+
+  .tab-bar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    gap: 4px;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    padding: 6px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+  .tab-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 10px 18px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.55);
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: rgba(255, 255, 255, 0.9); }
+  .tab-btn.active {
+    background: #fff;
+    color: #0a0a0a;
+  }
+
+  .brand-panel { display: none; min-height: 100vh; }
+  .brand-panel.active { display: block; }
+
+  /* =========================================================
+     ░░░ BRAND 1 — THE CFO SITE ░░░
+     Editorial / Financial Times-inspired
+     Palette: cream, deep navy, serif display, data viz accents
+     ========================================================= */
+  #brand-cfo {
+    --cfo-bg: #f4ede0;
+    --cfo-bg-alt: #ece3d3;
+    --cfo-ink: #0f1d2e;
+    --cfo-ink-soft: #2c3e50;
+    --cfo-muted: #6b6358;
+    --cfo-accent: #c0392b;
+    --cfo-line: #c9bfae;
+    --cfo-gold: #b8914a;
+    background: var(--cfo-bg);
+    color: var(--cfo-ink);
+    font-family: 'Fraunces', serif;
+  }
+  #brand-cfo .cfo-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--cfo-bg);
+    border-bottom: 1px solid var(--cfo-line);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+  }
+  #brand-cfo .cfo-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    font-style: italic;
+  }
+  #brand-cfo .cfo-logo::before {
+    content: "№";
+    font-style: normal;
+    font-weight: 400;
+    margin-right: 6px;
+    color: var(--cfo-muted);
+  }
+  #brand-cfo .cfo-nav-links { display: flex; gap: 28px; }
+  #brand-cfo .cfo-nav-links a {
+    color: var(--cfo-ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  #brand-cfo .cfo-nav-links a:hover { color: var(--cfo-accent); }
+  #brand-cfo .cfo-cta {
+    background: var(--cfo-ink);
+    color: var(--cfo-bg);
+    padding: 10px 18px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  #brand-cfo .cfo-masthead {
+    padding: 14px 40px 10px;
+    border-bottom: 3px double var(--cfo-ink);
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cfo-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  #brand-cfo .cfo-hero {
+    padding: 80px 40px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    border-bottom: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-hero-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cfo-accent);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #brand-cfo .cfo-hero-label::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--cfo-accent);
+  }
+  #brand-cfo .cfo-hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin-bottom: 32px;
+  }
+  #brand-cfo .cfo-hero h1 em {
+    font-style: italic;
+    color: var(--cfo-accent);
+    font-weight: 300;
+  }
+  #brand-cfo .cfo-hero p {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--cfo-ink-soft);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  #brand-cfo .cfo-hero-actions { display: flex; gap: 16px; align-items: center; }
+  #brand-cfo .cfo-btn-primary {
+    background: var(--cfo-ink);
+    color: var(--cfo-bg);
+    padding: 14px 28px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  #brand-cfo .cfo-btn-primary:hover { background: var(--cfo-accent); }
+  #brand-cfo .cfo-btn-text {
+    font-family: 'Inter', sans-serif;
+    color: var(--cfo-ink);
+    text-decoration: none;
+    font-size: 13px;
+    border-bottom: 1px solid var(--cfo-ink);
+    padding-bottom: 2px;
+  }
+
+  /* Data-viz card in hero */
+  #brand-cfo .cfo-viz-card {
+    background: #fff;
+    border: 1px solid var(--cfo-line);
+    padding: 28px;
+    position: relative;
+  }
+  #brand-cfo .cfo-viz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-viz-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cfo-muted);
+  }
+  #brand-cfo .cfo-viz-value {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-top: 8px;
+  }
+  #brand-cfo .cfo-viz-delta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #2d6a4f;
+    background: #e8f0ea;
+    padding: 4px 8px;
+    border-radius: 2px;
+  }
+  #brand-cfo .cfo-chart {
+    height: 180px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin: 20px 0;
+  }
+  #brand-cfo .cfo-bar {
+    flex: 1;
+    background: var(--cfo-ink);
+    border-top: 3px solid var(--cfo-accent);
+    transition: background 0.3s;
+  }
+  #brand-cfo .cfo-bar:nth-child(odd) { background: var(--cfo-ink-soft); }
+  #brand-cfo .cfo-viz-footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-viz-stat-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cfo-muted);
+    margin-bottom: 4px;
+  }
+  #brand-cfo .cfo-viz-stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* Column section */
+  #brand-cfo .cfo-columns {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 280px 1fr 1fr 1fr;
+    gap: 40px;
+    border-bottom: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cfo-accent);
+    padding-top: 8px;
+    border-top: 2px solid var(--cfo-accent);
+    align-self: start;
+  }
+  #brand-cfo .cfo-col h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  #brand-cfo .cfo-col p {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--cfo-ink-soft);
+    margin-bottom: 20px;
+  }
+  #brand-cfo .cfo-col-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cfo-muted);
+    padding-top: 12px;
+    border-top: 1px solid var(--cfo-line);
+  }
+
+  /* Pricing tiers */
+  #brand-cfo .cfo-pricing {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    border-bottom: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-pricing-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 60px;
+    align-items: end;
+  }
+  #brand-cfo .cfo-pricing h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  #brand-cfo .cfo-pricing h2 em { font-style: italic; color: var(--cfo-accent); }
+  #brand-cfo .cfo-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--cfo-line);
+    border: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-tier {
+    background: var(--cfo-bg);
+    padding: 40px;
+    position: relative;
+  }
+  #brand-cfo .cfo-tier.featured {
+    background: var(--cfo-ink);
+    color: var(--cfo-bg);
+  }
+  #brand-cfo .cfo-tier-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  #brand-cfo .cfo-tier.featured .cfo-tier-label { color: var(--cfo-gold); }
+  #brand-cfo .cfo-tier-name {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  #brand-cfo .cfo-tier-price {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  #brand-cfo .cfo-tier-period {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--cfo-muted);
+    margin-bottom: 32px;
+  }
+  #brand-cfo .cfo-tier.featured .cfo-tier-period { color: #c9bfae; }
+  #brand-cfo .cfo-tier ul {
+    list-style: none;
+    margin-bottom: 32px;
+    border-top: 1px solid var(--cfo-line);
+    padding-top: 20px;
+  }
+  #brand-cfo .cfo-tier.featured ul { border-top-color: rgba(255,255,255,0.15); }
+  #brand-cfo .cfo-tier li {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cfo-line);
+    display: flex;
+    justify-content: space-between;
+  }
+  #brand-cfo .cfo-tier.featured li { border-bottom-color: rgba(255,255,255,0.15); }
+  #brand-cfo .cfo-tier li::after {
+    content: "●";
+    color: var(--cfo-accent);
+    font-size: 8px;
+  }
+
+  /* Lead magnet */
+  #brand-cfo .cfo-magnet {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-bottom: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-magnet-visual {
+    background: var(--cfo-bg-alt);
+    aspect-ratio: 1;
+    padding: 40px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-magnet-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cfo-muted);
+  }
+  #brand-cfo .cfo-magnet-visual h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  #brand-cfo .cfo-magnet-visual h4 span { display: block; color: var(--cfo-accent); }
+  #brand-cfo .cfo-magnet-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cfo-muted);
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-magnet-content h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  #brand-cfo .cfo-magnet-content p {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--cfo-ink-soft);
+    margin-bottom: 32px;
+  }
+  #brand-cfo .cfo-form {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--cfo-ink);
+  }
+  #brand-cfo .cfo-form input {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    background: transparent;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--cfo-ink);
+    outline: none;
+  }
+  #brand-cfo .cfo-form button {
+    background: var(--cfo-ink);
+    color: var(--cfo-bg);
+    border: none;
+    padding: 16px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* Careers */
+  #brand-cfo .cfo-careers {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 60px;
+    border-bottom: 1px solid var(--cfo-line);
+  }
+  #brand-cfo .cfo-careers h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  #brand-cfo .cfo-careers h2 em { font-style: italic; color: var(--cfo-accent); }
+  #brand-cfo .cfo-careers-list { }
+  #brand-cfo .cfo-job {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px 140px 20px;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--cfo-line);
+    align-items: center;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  #brand-cfo .cfo-job:first-child { border-top: 1px solid var(--cfo-line); }
+  #brand-cfo .cfo-job:hover { background: var(--cfo-bg-alt); padding-left: 16px; padding-right: 16px; }
+  #brand-cfo .cfo-job-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--cfo-muted);
+  }
+  #brand-cfo .cfo-job-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  #brand-cfo .cfo-job-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--cfo-muted);
+    letter-spacing: 0.05em;
+  }
+  #brand-cfo .cfo-job-arrow {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+  }
+
+  /* Footer */
+  #brand-cfo .cfo-footer {
+    background: var(--cfo-ink);
+    color: var(--cfo-bg);
+    padding: 80px 40px 40px;
+  }
+  #brand-cfo .cfo-footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  #brand-cfo .cfo-footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  #brand-cfo .cfo-footer-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+  }
+  #brand-cfo .cfo-footer-logo span { color: var(--cfo-gold); }
+  #brand-cfo .cfo-footer h5 {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cfo-gold);
+    margin-bottom: 20px;
+  }
+  #brand-cfo .cfo-footer ul { list-style: none; }
+  #brand-cfo .cfo-footer li {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    padding: 6px 0;
+  }
+  #brand-cfo .cfo-footer li a { color: var(--cfo-bg); text-decoration: none; opacity: 0.8; }
+  #brand-cfo .cfo-footer-bottom {
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* =========================================================
+     ░░░ BRAND 2 — THE ACCOUNTING SITE ░░░
+     Ultra-minimal Swiss/Linear-inspired
+     Palette: pure white, pure black, oversized type, ruled grid
+     ========================================================= */
+  #brand-ta {
+    --ta-bg: #ffffff;
+    --ta-ink: #000000;
+    --ta-soft: #8a8a8a;
+    --ta-line: #e8e8e8;
+    --ta-accent: #0066ff;
+    background: var(--ta-bg);
+    color: var(--ta-ink);
+    font-family: 'Archivo', sans-serif;
+  }
+  #brand-ta .ta-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ta-bg);
+    padding: 20px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    border-bottom: 1px solid var(--ta-line);
+    font-family: 'Archivo', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  #brand-ta .ta-logo {
+    font-family: 'Archivo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #brand-ta .ta-logo-mark {
+    width: 22px;
+    height: 22px;
+    background: var(--ta-ink);
+    border-radius: 50%;
+    position: relative;
+  }
+  #brand-ta .ta-logo-mark::after {
+    content: "";
+    position: absolute;
+    top: 4px; left: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--ta-bg);
+  }
+  #brand-ta .ta-nav-center { display: flex; gap: 32px; }
+  #brand-ta .ta-nav-center a { color: var(--ta-ink); text-decoration: none; font-weight: 500; }
+  #brand-ta .ta-nav-right { display: flex; justify-content: flex-end; gap: 20px; align-items: center; }
+  #brand-ta .ta-nav-right a { color: var(--ta-ink); text-decoration: none; }
+  #brand-ta .ta-nav-cta {
+    background: var(--ta-ink);
+    color: var(--ta-bg);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  #brand-ta .ta-hero {
+    padding: 120px 48px 60px;
+    max-width: 1500px;
+    margin: 0 auto;
+    position: relative;
+  }
+  #brand-ta .ta-hero-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ta-soft);
+    margin-bottom: 60px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ta-line);
+  }
+  #brand-ta .ta-hero h1 {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(80px, 14vw, 220px);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    margin-bottom: 40px;
+  }
+  #brand-ta .ta-hero h1 .ta-outline {
+    -webkit-text-stroke: 2px var(--ta-ink);
+    color: transparent;
+    font-style: italic;
+    font-weight: 400;
+  }
+  #brand-ta .ta-hero-footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--ta-line);
+  }
+  #brand-ta .ta-hero-lede {
+    font-family: 'Archivo', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    max-width: 520px;
+  }
+  #brand-ta .ta-hero-stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ta-soft);
+    margin-bottom: 8px;
+  }
+  #brand-ta .ta-hero-stat-value {
+    font-family: 'Archivo', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  /* Services numbered grid */
+  #brand-ta .ta-services {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 120px 48px;
+    border-top: 1px solid var(--ta-line);
+  }
+  #brand-ta .ta-section-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+  #brand-ta .ta-section-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ta-soft);
+  }
+  #brand-ta .ta-section-head h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  #brand-ta .ta-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ta-ink);
+  }
+  #brand-ta .ta-service {
+    padding: 40px 32px;
+    border-right: 1px solid var(--ta-line);
+    border-bottom: 1px solid var(--ta-line);
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  #brand-ta .ta-service:hover { background: var(--ta-ink); color: var(--ta-bg); }
+  #brand-ta .ta-service:nth-child(3n) { border-right: none; }
+  #brand-ta .ta-service-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    margin-bottom: 40px;
+    color: var(--ta-soft);
+  }
+  #brand-ta .ta-service:hover .ta-service-num { color: var(--ta-bg); }
+  #brand-ta .ta-service h3 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  #brand-ta .ta-service p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ta-soft);
+    margin-bottom: auto;
+  }
+  #brand-ta .ta-service:hover p { color: rgba(255,255,255,0.7); }
+  #brand-ta .ta-service-arrow {
+    margin-top: 32px;
+    font-size: 20px;
+    font-weight: 300;
+  }
+
+  /* Fee estimator */
+  #brand-ta .ta-estimator {
+    background: #fafafa;
+    padding: 120px 48px;
+    border-top: 1px solid var(--ta-line);
+  }
+  #brand-ta .ta-estimator-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+  }
+  #brand-ta .ta-estimator-left { position: sticky; top: 100px; align-self: start; }
+  #brand-ta .ta-estimator h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+  #brand-ta .ta-estimator p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ta-soft);
+    margin-bottom: 32px;
+  }
+  #brand-ta .ta-estimator-panel {
+    background: var(--ta-bg);
+    border: 1px solid var(--ta-ink);
+    padding: 40px;
+  }
+  #brand-ta .ta-est-row {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--ta-line);
+  }
+  #brand-ta .ta-est-row:last-child { border-bottom: none; }
+  #brand-ta .ta-est-row-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ta-soft);
+    margin-bottom: 16px;
+  }
+  #brand-ta .ta-est-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  #brand-ta .ta-est-opt {
+    padding: 14px 12px;
+    border: 1px solid var(--ta-line);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--ta-bg);
+  }
+  #brand-ta .ta-est-opt.selected {
+    background: var(--ta-ink);
+    color: var(--ta-bg);
+    border-color: var(--ta-ink);
+  }
+  #brand-ta .ta-est-total {
+    padding: 32px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  #brand-ta .ta-est-total-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ta-soft);
+  }
+  #brand-ta .ta-est-total-value {
+    font-family: 'Archivo', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  #brand-ta .ta-est-total-value small {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ta-soft);
+  }
+  #brand-ta .ta-est-submit {
+    margin-top: 24px;
+    width: 100%;
+    padding: 18px;
+    background: var(--ta-ink);
+    color: var(--ta-bg);
+    border: none;
+    font-family: 'Archivo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+  }
+
+  /* Social proof marquee */
+  #brand-ta .ta-marquee {
+    padding: 60px 0;
+    border-top: 1px solid var(--ta-line);
+    border-bottom: 1px solid var(--ta-line);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  #brand-ta .ta-marquee-track {
+    display: inline-flex;
+    gap: 80px;
+    animation: ta-marquee 40s linear infinite;
+  }
+  @keyframes ta-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  #brand-ta .ta-marquee-item {
+    font-family: 'Archivo', sans-serif;
+    font-size: 56px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.03em;
+    color: var(--ta-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 80px;
+  }
+  #brand-ta .ta-marquee-item::after {
+    content: "✦";
+    font-style: normal;
+    font-size: 24px;
+    color: var(--ta-accent);
+  }
+
+  /* Lead magnet */
+  #brand-ta .ta-lead {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  #brand-ta .ta-lead-visual {
+    aspect-ratio: 4/5;
+    background: var(--ta-ink);
+    color: var(--ta-bg);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  #brand-ta .ta-lead-visual::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.04) 40px, rgba(255,255,255,0.04) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.04) 40px, rgba(255,255,255,0.04) 41px);
+    pointer-events: none;
+  }
+  #brand-ta .ta-lead-visual > * { position: relative; z-index: 1; }
+  #brand-ta .ta-lead-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  #brand-ta .ta-lead-visual h3 {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+  #brand-ta .ta-lead-visual h3 em {
+    font-style: italic;
+    font-weight: 400;
+    -webkit-text-stroke: 1.5px var(--ta-bg);
+    color: transparent;
+  }
+  #brand-ta .ta-lead-footer {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  #brand-ta .ta-lead-content h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+  #brand-ta .ta-lead-content p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ta-soft);
+    margin-bottom: 32px;
+  }
+  #brand-ta .ta-lead-form {
+    display: flex;
+    gap: 8px;
+  }
+  #brand-ta .ta-lead-form input {
+    flex: 1;
+    padding: 18px 20px;
+    border: 1px solid var(--ta-line);
+    font-family: 'Archivo', sans-serif;
+    font-size: 15px;
+    outline: none;
+  }
+  #brand-ta .ta-lead-form input:focus { border-color: var(--ta-ink); }
+  #brand-ta .ta-lead-form button {
+    padding: 18px 32px;
+    background: var(--ta-ink);
+    color: var(--ta-bg);
+    border: none;
+    font-family: 'Archivo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Careers — minimal list */
+  #brand-ta .ta-careers {
+    background: #fafafa;
+    padding: 120px 48px;
+    border-top: 1px solid var(--ta-line);
+  }
+  #brand-ta .ta-careers-inner { max-width: 1400px; margin: 0 auto; }
+  #brand-ta .ta-careers-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 60px;
+    align-items: end;
+  }
+  #brand-ta .ta-careers h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(56px, 7vw, 104px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+  #brand-ta .ta-careers h2 em {
+    font-style: italic;
+    font-weight: 400;
+    -webkit-text-stroke: 2px var(--ta-ink);
+    color: transparent;
+  }
+  #brand-ta .ta-careers-pitch {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ta-soft);
+    max-width: 420px;
+  }
+  #brand-ta .ta-jobs-list { border-top: 1px solid var(--ta-ink); }
+  #brand-ta .ta-job {
+    display: grid;
+    grid-template-columns: 60px 1.5fr 1fr 1fr 40px;
+    gap: 20px;
+    padding: 32px 16px;
+    border-bottom: 1px solid var(--ta-line);
+    align-items: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  #brand-ta .ta-job:hover {
+    background: var(--ta-ink);
+    color: var(--ta-bg);
+  }
+  #brand-ta .ta-job-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ta-soft);
+  }
+  #brand-ta .ta-job:hover .ta-job-num { color: var(--ta-bg); }
+  #brand-ta .ta-job-title {
+    font-family: 'Archivo', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  #brand-ta .ta-job-meta { font-size: 13px; color: var(--ta-soft); }
+  #brand-ta .ta-job:hover .ta-job-meta { color: rgba(255,255,255,0.6); }
+  #brand-ta .ta-job-arrow { font-size: 20px; text-align: right; }
+
+  /* Footer */
+  #brand-ta .ta-footer {
+    background: var(--ta-ink);
+    color: var(--ta-bg);
+    padding: 100px 48px 40px;
+  }
+  #brand-ta .ta-footer-inner { max-width: 1500px; margin: 0 auto; }
+  #brand-ta .ta-footer-mega {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(90px, 16vw, 260px);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    margin-bottom: 80px;
+  }
+  #brand-ta .ta-footer-mega em {
+    font-style: italic;
+    font-weight: 400;
+    -webkit-text-stroke: 2px var(--ta-bg);
+    color: transparent;
+  }
+  #brand-ta .ta-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  #brand-ta .ta-footer h5 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+  #brand-ta .ta-footer ul { list-style: none; }
+  #brand-ta .ta-footer li {
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  #brand-ta .ta-footer li a { color: var(--ta-bg); text-decoration: none; opacity: 0.8; }
+  #brand-ta .ta-footer-bottom {
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* =========================================================
+     ░░░ BRAND 3 — AF ACCOUNTING ░░░
+     Quebec modernism — blue/white, bilingual, geometric precision
+     ========================================================= */
+  #brand-af {
+    --af-bg: #fafaf7;
+    --af-ink: #0a1628;
+    --af-blue: #003da5;
+    --af-blue-light: #e6ecf5;
+    --af-accent: #ffc72c;
+    --af-soft: #6b7688;
+    --af-line: #dde1e8;
+    background: var(--af-bg);
+    color: var(--af-ink);
+    font-family: 'Geist', sans-serif;
+  }
+  #brand-af .af-lang-bar {
+    background: var(--af-ink);
+    color: var(--af-bg);
+    padding: 8px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  #brand-af .af-lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 3px;
+  }
+  #brand-af .af-lang-toggle button {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    padding: 4px 12px;
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+  }
+  #brand-af .af-lang-toggle button.active {
+    background: var(--af-bg);
+    color: var(--af-ink);
+  }
+  #brand-af .af-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--af-bg);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--af-line);
+  }
+  #brand-af .af-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Geist', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  #brand-af .af-logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--af-blue);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #brand-af .af-logo-mark::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: var(--af-bg);
+    transform: rotate(45deg);
+  }
+  #brand-af .af-nav-links { display: flex; gap: 32px; font-size: 14px; }
+  #brand-af .af-nav-links a { color: var(--af-ink); text-decoration: none; font-weight: 500; }
+  #brand-af .af-nav-cta {
+    background: var(--af-blue);
+    color: var(--af-bg);
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  #brand-af .af-hero {
+    position: relative;
+    padding: 100px 40px 120px;
+    max-width: 1500px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  #brand-af .af-hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  #brand-af .af-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--af-blue-light);
+    color: var(--af-blue);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  #brand-af .af-hero-tag::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--af-blue);
+    border-radius: 50%;
+  }
+  #brand-af .af-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(56px, 7.5vw, 108px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin-bottom: 32px;
+  }
+  #brand-af .af-hero h1 span {
+    color: var(--af-blue);
+    font-style: italic;
+  }
+  #brand-af .af-hero p {
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--af-soft);
+    max-width: 540px;
+    margin-bottom: 40px;
+  }
+  #brand-af .af-hero-actions { display: flex; gap: 12px; }
+  #brand-af .af-btn-primary {
+    background: var(--af-blue);
+    color: var(--af-bg);
+    padding: 16px 28px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+  }
+  #brand-af .af-btn-primary:hover { background: var(--af-ink); }
+  #brand-af .af-btn-secondary {
+    background: transparent;
+    border: 1px solid var(--af-ink);
+    color: var(--af-ink);
+    padding: 16px 28px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* Hero illustration */
+  #brand-af .af-hero-visual {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--af-ink);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  #brand-af .af-hero-visual::before {
+    content: "";
+    position: absolute;
+    top: -20%; right: -20%;
+    width: 140%; height: 140%;
+    background: conic-gradient(from 45deg, transparent 0deg, var(--af-blue) 90deg, transparent 180deg, var(--af-accent) 270deg, transparent 360deg);
+    opacity: 0.15;
+    animation: af-rotate 30s linear infinite;
+  }
+  @keyframes af-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  #brand-af .af-hero-visual > * { position: relative; z-index: 1; }
+  #brand-af .af-visual-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--af-bg);
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  #brand-af .af-visual-center {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    aspect-ratio: 3;
+  }
+  #brand-af .af-fleur {
+    background: var(--af-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--af-blue);
+    font-size: 36px;
+    font-family: 'DM Serif Display', serif;
+  }
+  #brand-af .af-fleur:nth-child(2) { background: var(--af-blue); color: var(--af-bg); }
+  #brand-af .af-visual-bottom {
+    color: var(--af-bg);
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    line-height: 1;
+  }
+  #brand-af .af-visual-bottom small {
+    display: block;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 8px;
+  }
+
+  /* Bilingual banner */
+  #brand-af .af-bilingual {
+    background: var(--af-ink);
+    color: var(--af-bg);
+    padding: 32px 40px;
+    overflow: hidden;
+    position: relative;
+  }
+  #brand-af .af-bilingual-track {
+    display: flex;
+    gap: 60px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    animation: af-scroll 45s linear infinite;
+    width: max-content;
+  }
+  @keyframes af-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  #brand-af .af-bilingual-track span:nth-child(even) {
+    font-style: italic;
+    color: var(--af-accent);
+  }
+
+  /* Compliance grid */
+  #brand-af .af-services {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 120px 40px;
+  }
+  #brand-af .af-section-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+  #brand-af .af-section-tag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--af-blue);
+    margin-bottom: 16px;
+  }
+  #brand-af .af-section-head h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(44px, 5.5vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  #brand-af .af-section-head h2 em { color: var(--af-blue); font-style: italic; }
+  #brand-af .af-section-head p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--af-soft);
+  }
+  #brand-af .af-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  #brand-af .af-service {
+    background: var(--af-bg);
+    border: 1px solid var(--af-line);
+    padding: 36px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  #brand-af .af-service:hover {
+    background: var(--af-ink);
+    color: var(--af-bg);
+    border-color: var(--af-ink);
+  }
+  #brand-af .af-service-icon {
+    width: 56px; height: 56px;
+    flex-shrink: 0;
+    background: var(--af-blue-light);
+    color: var(--af-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+  }
+  #brand-af .af-service:hover .af-service-icon { background: var(--af-blue); color: var(--af-bg); }
+  #brand-af .af-service h3 {
+    font-family: 'Geist', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  #brand-af .af-service p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--af-soft);
+  }
+  #brand-af .af-service:hover p { color: rgba(255,255,255,0.75); }
+
+  /* Fee estimator */
+  #brand-af .af-estimator {
+    background: var(--af-blue);
+    color: var(--af-bg);
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  #brand-af .af-estimator::before {
+    content: "FL";
+    position: absolute;
+    top: -40px;
+    right: -20px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 400px;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+  }
+  #brand-af .af-estimator-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    position: relative;
+  }
+  #brand-af .af-estimator h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 5.5vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  #brand-af .af-estimator h2 em { color: var(--af-accent); font-style: italic; }
+  #brand-af .af-estimator > .af-estimator-inner > div > p {
+    font-size: 17px;
+    line-height: 1.55;
+    opacity: 0.85;
+    max-width: 400px;
+  }
+  #brand-af .af-est-panel {
+    background: var(--af-bg);
+    color: var(--af-ink);
+    padding: 40px;
+  }
+  #brand-af .af-est-row {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--af-line);
+  }
+  #brand-af .af-est-row:last-of-type { border-bottom: none; }
+  #brand-af .af-est-row label {
+    display: block;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--af-soft);
+    margin-bottom: 14px;
+  }
+  #brand-af .af-est-opts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  #brand-af .af-est-opt {
+    padding: 14px 8px;
+    border: 1px solid var(--af-line);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--af-bg);
+    color: var(--af-ink);
+  }
+  #brand-af .af-est-opt.selected {
+    background: var(--af-blue);
+    color: var(--af-bg);
+    border-color: var(--af-blue);
+  }
+  #brand-af .af-est-total {
+    background: var(--af-ink);
+    color: var(--af-bg);
+    padding: 24px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  #brand-af .af-est-total-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  #brand-af .af-est-total-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  #brand-af .af-est-total-value small { font-family: 'Geist', sans-serif; font-size: 14px; opacity: 0.6; }
+
+  /* Testimonials */
+  #brand-af .af-testimonial {
+    padding: 120px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  #brand-af .af-quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 200px;
+    color: var(--af-blue);
+    line-height: 0.8;
+    margin-bottom: 20px;
+  }
+  #brand-af .af-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+  #brand-af .af-quote em { color: var(--af-blue); }
+  #brand-af .af-quote-author {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--af-line);
+  }
+  #brand-af .af-avatar {
+    width: 56px; height: 56px;
+    background: var(--af-blue);
+    color: var(--af-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+  }
+  #brand-af .af-quote-author-name { font-weight: 600; font-size: 15px; }
+  #brand-af .af-quote-author-role { font-size: 13px; color: var(--af-soft); }
+  #brand-af .af-testimonial-visual {
+    aspect-ratio: 4/5;
+    background: var(--af-ink);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px;
+    color: var(--af-bg);
+  }
+  #brand-af .af-testimonial-visual::before {
+    content: "";
+    position: absolute;
+    inset: 20%;
+    border: 2px solid var(--af-accent);
+    border-radius: 50%;
+    opacity: 0.3;
+  }
+  #brand-af .af-testimonial-visual::after {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border: 1px solid var(--af-blue);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  #brand-af .af-testimonial-visual > * { position: relative; z-index: 1; }
+  #brand-af .af-tv-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  #brand-af .af-tv-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  #brand-af .af-tv-headline em { color: var(--af-accent); }
+
+  /* Careers */
+  #brand-af .af-careers {
+    background: var(--af-bg);
+    padding: 120px 40px;
+    border-top: 1px solid var(--af-line);
+  }
+  #brand-af .af-careers-inner { max-width: 1400px; margin: 0 auto; }
+  #brand-af .af-careers-head {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 80px;
+  }
+  #brand-af .af-careers-head h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  #brand-af .af-careers-head h2 em { color: var(--af-blue); font-style: italic; }
+  #brand-af .af-careers-head p {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--af-soft);
+  }
+  #brand-af .af-jobs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  #brand-af .af-job-card {
+    background: var(--af-bg);
+    border: 1px solid var(--af-line);
+    padding: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  #brand-af .af-job-card:hover {
+    border-color: var(--af-blue);
+    background: var(--af-blue-light);
+  }
+  #brand-af .af-job-card h3 {
+    font-family: 'Geist', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  #brand-af .af-job-card-meta {
+    font-size: 13px;
+    color: var(--af-soft);
+  }
+  #brand-af .af-job-card-arrow {
+    width: 40px; height: 40px;
+    background: var(--af-blue);
+    color: var(--af-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  /* Footer */
+  #brand-af .af-footer {
+    background: var(--af-ink);
+    color: var(--af-bg);
+    padding: 80px 40px 32px;
+  }
+  #brand-af .af-footer-inner { max-width: 1500px; margin: 0 auto; }
+  #brand-af .af-footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  #brand-af .af-footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  #brand-af .af-footer-brand em { color: var(--af-accent); font-style: italic; }
+  #brand-af .af-footer-brand-sub {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+    margin-top: 12px;
+  }
+  #brand-af .af-footer h5 {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--af-accent);
+    margin-bottom: 18px;
+  }
+  #brand-af .af-footer ul { list-style: none; }
+  #brand-af .af-footer li { padding: 5px 0; font-size: 14px; opacity: 0.85; }
+  #brand-af .af-footer li a { color: var(--af-bg); text-decoration: none; }
+  #brand-af .af-footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    opacity: 0.5;
+  }
+
+  /* =========================================================
+     ░░░ BRAND 4 — 6ixFinance ░░░
+     Urban editorial / institutional fintech — dark mode
+     Palette: near-black, muted silver, electric accent, mono tables
+     ========================================================= */
+  #brand-6ix {
+    --six-bg: #0a0a0c;
+    --six-bg-alt: #111114;
+    --six-bg-card: #16161a;
+    --six-ink: #f5f5f2;
+    --six-soft: #7a7a7e;
+    --six-line: #26262b;
+    --six-accent: #b8ff5c;
+    --six-accent-alt: #e8e6dd;
+    background: var(--six-bg);
+    color: var(--six-ink);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  #brand-6ix .six-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(20px);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  #brand-6ix .six-logo-mark {
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--six-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px;
+    color: var(--six-accent);
+    font-style: italic;
+  }
+  #brand-6ix .six-nav-links { display: flex; gap: 32px; font-size: 14px; }
+  #brand-6ix .six-nav-links a { color: var(--six-ink); text-decoration: none; opacity: 0.85; }
+  #brand-6ix .six-nav-right { display: flex; gap: 16px; align-items: center; }
+  #brand-6ix .six-ticker {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: var(--six-soft);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  #brand-6ix .six-ticker-dot {
+    width: 6px; height: 6px;
+    background: var(--six-accent);
+    border-radius: 50%;
+    animation: six-pulse 2s infinite;
+  }
+  @keyframes six-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  #brand-6ix .six-nav-cta {
+    background: var(--six-accent);
+    color: var(--six-bg);
+    padding: 10px 18px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Hero */
+  #brand-6ix .six-hero {
+    padding: 80px 40px 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+    position: relative;
+  }
+  #brand-6ix .six-hero-top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--six-line);
+    margin-bottom: 60px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  #brand-6ix .six-hero-top-item {
+    display: flex;
+    justify-content: space-between;
+  }
+  #brand-6ix .six-hero-top-label { color: var(--six-soft); text-transform: uppercase; }
+  #brand-6ix .six-hero-top-value { color: var(--six-ink); }
+  #brand-6ix .six-hero-top-value.up { color: var(--six-accent); }
+  #brand-6ix .six-hero-main {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  #brand-6ix .six-hero-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--six-accent);
+    margin-bottom: 32px;
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 14px;
+    border: 1px solid var(--six-accent);
+    border-radius: 100px;
+  }
+  #brand-6ix .six-hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(64px, 9vw, 128px);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    margin-bottom: 40px;
+  }
+  #brand-6ix .six-hero h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--six-accent);
+    letter-spacing: -0.02em;
+  }
+  #brand-6ix .six-hero p {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--six-soft);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  #brand-6ix .six-hero-actions { display: flex; gap: 12px; align-items: center; }
+  #brand-6ix .six-btn-primary {
+    background: var(--six-accent);
+    color: var(--six-bg);
+    padding: 16px 28px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #brand-6ix .six-btn-secondary {
+    background: transparent;
+    border: 1px solid var(--six-line);
+    color: var(--six-ink);
+    padding: 16px 28px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Hero data card */
+  #brand-6ix .six-hero-card {
+    background: var(--six-bg-card);
+    border: 1px solid var(--six-line);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  #brand-6ix .six-hero-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--six-accent), transparent);
+  }
+  #brand-6ix .six-card-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--six-line);
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  #brand-6ix .six-card-head-label { color: var(--six-soft); }
+  #brand-6ix .six-card-head-value { color: var(--six-accent); }
+  #brand-6ix .six-card-big {
+    font-family: 'Instrument Serif', serif;
+    font-size: 88px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  #brand-6ix .six-card-sub {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: var(--six-soft);
+    margin-bottom: 28px;
+  }
+  #brand-6ix .six-sparkline {
+    height: 80px;
+    margin-bottom: 24px;
+  }
+  #brand-6ix .six-card-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--six-line);
+    margin: 0 -32px -32px;
+    padding-top: 1px;
+  }
+  #brand-6ix .six-card-stat {
+    background: var(--six-bg-card);
+    padding: 20px 16px;
+  }
+  #brand-6ix .six-card-stat-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--six-soft);
+    margin-bottom: 6px;
+  }
+  #brand-6ix .six-card-stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* Services — terminal style */
+  #brand-6ix .six-services {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 120px 40px;
+    border-top: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 60px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-section-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--six-soft);
+    margin-bottom: 16px;
+  }
+  #brand-6ix .six-section-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    max-width: 800px;
+  }
+  #brand-6ix .six-section-head h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--six-accent);
+  }
+  #brand-6ix .six-section-arrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 14px;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-services-list {
+    display: flex;
+    flex-direction: column;
+  }
+  #brand-6ix .six-service-row {
+    display: grid;
+    grid-template-columns: 80px 2fr 3fr 180px 40px;
+    gap: 24px;
+    padding: 36px 12px;
+    border-bottom: 1px solid var(--six-line);
+    align-items: center;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  #brand-6ix .six-service-row::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0;
+    width: 0; height: 100%;
+    background: var(--six-accent);
+    transition: width 0.3s;
+  }
+  #brand-6ix .six-service-row:hover::before { width: 2px; }
+  #brand-6ix .six-service-row:hover { background: var(--six-bg-alt); padding-left: 20px; }
+  #brand-6ix .six-service-num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: var(--six-soft);
+    letter-spacing: 0.05em;
+  }
+  #brand-6ix .six-service-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  #brand-6ix .six-service-title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--six-accent);
+    font-weight: 400;
+  }
+  #brand-6ix .six-service-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-service-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid var(--six-line);
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-service-arrow {
+    font-size: 18px;
+    color: var(--six-soft);
+  }
+
+  /* Cloud migration visual */
+  #brand-6ix .six-cloud {
+    background: var(--six-bg-alt);
+    padding: 120px 40px;
+    border-top: 1px solid var(--six-line);
+    border-bottom: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-cloud-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  #brand-6ix .six-cloud h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(44px, 5.5vw, 72px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 32px;
+  }
+  #brand-6ix .six-cloud h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--six-accent);
+  }
+  #brand-6ix .six-cloud p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--six-soft);
+    margin-bottom: 32px;
+    max-width: 480px;
+  }
+  #brand-6ix .six-cloud-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  #brand-6ix .six-cloud-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-cloud-step-num {
+    width: 44px; height: 44px;
+    background: var(--six-bg);
+    border: 1px solid var(--six-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--six-accent);
+  }
+  #brand-6ix .six-cloud-step-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+  #brand-6ix .six-cloud-step-desc {
+    font-size: 13px;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-cloud-visual {
+    aspect-ratio: 1;
+    background: var(--six-bg);
+    border: 1px solid var(--six-line);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  #brand-6ix .six-cloud-visual-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--six-line);
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-cloud-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 4px;
+    height: 320px;
+  }
+  #brand-6ix .six-cloud-cell {
+    background: var(--six-bg-card);
+    border-radius: 2px;
+  }
+  #brand-6ix .six-cloud-cell.active {
+    background: var(--six-accent);
+    animation: six-fade 3s ease-in-out infinite;
+  }
+  #brand-6ix .six-cloud-cell.mid { background: rgba(184,255,92,0.3); }
+  @keyframes six-fade {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Pricing / fee */
+  #brand-6ix .six-fees {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 120px 40px;
+  }
+  #brand-6ix .six-fees-head {
+    margin-bottom: 60px;
+    max-width: 900px;
+  }
+  #brand-6ix .six-fees-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  #brand-6ix .six-fees-head h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--six-accent);
+  }
+  #brand-6ix .six-fees-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--six-line);
+    border: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-fee {
+    background: var(--six-bg);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  #brand-6ix .six-fee.featured { background: var(--six-bg-card); }
+  #brand-6ix .six-fee.featured::before {
+    content: "Most popular";
+    position: absolute;
+    top: 20px; right: 20px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--six-accent);
+    color: var(--six-bg);
+    padding: 4px 8px;
+  }
+  #brand-6ix .six-fee-name {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--six-soft);
+    margin-bottom: 24px;
+  }
+  #brand-6ix .six-fee-price {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 72px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  #brand-6ix .six-fee-price small {
+    font-family: 'Space Grotesk', sans-serif;
+    font-style: normal;
+    font-size: 16px;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-fee-desc {
+    font-size: 14px;
+    color: var(--six-soft);
+    line-height: 1.5;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--six-line);
+    margin-bottom: 24px;
+  }
+  #brand-6ix .six-fee ul {
+    list-style: none;
+    margin-bottom: 32px;
+    flex: 1;
+  }
+  #brand-6ix .six-fee li {
+    font-size: 14px;
+    padding: 10px 0;
+    color: var(--six-ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #brand-6ix .six-fee li::before {
+    content: "→";
+    color: var(--six-accent);
+    font-family: 'Geist Mono', monospace;
+  }
+  #brand-6ix .six-fee-btn {
+    background: transparent;
+    border: 1px solid var(--six-line);
+    color: var(--six-ink);
+    padding: 14px;
+    text-decoration: none;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: block;
+  }
+  #brand-6ix .six-fee.featured .six-fee-btn {
+    background: var(--six-accent);
+    color: var(--six-bg);
+    border-color: var(--six-accent);
+  }
+
+  /* Lead magnet */
+  #brand-6ix .six-lead {
+    background: var(--six-bg-card);
+    border-top: 1px solid var(--six-line);
+    padding: 120px 40px;
+  }
+  #brand-6ix .six-lead-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  #brand-6ix .six-lead-visual {
+    aspect-ratio: 1;
+    background: var(--six-bg);
+    border: 1px solid var(--six-line);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  #brand-6ix .six-lead-visual::after {
+    content: "";
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--six-accent) 0%, transparent 70%);
+    opacity: 0.15;
+  }
+  #brand-6ix .six-lead-tag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--six-accent);
+  }
+  #brand-6ix .six-lead-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 72px;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 1;
+  }
+  #brand-6ix .six-lead-meta {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--six-soft);
+    padding-top: 20px;
+    border-top: 1px solid var(--six-line);
+    display: flex;
+    justify-content: space-between;
+  }
+  #brand-6ix .six-lead-content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+  #brand-6ix .six-lead-content h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--six-accent);
+  }
+  #brand-6ix .six-lead-content p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--six-soft);
+    margin-bottom: 32px;
+  }
+  #brand-6ix .six-lead-form {
+    display: flex;
+    gap: 8px;
+  }
+  #brand-6ix .six-lead-form input {
+    flex: 1;
+    padding: 16px 20px;
+    background: var(--six-bg);
+    border: 1px solid var(--six-line);
+    color: var(--six-ink);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    outline: none;
+  }
+  #brand-6ix .six-lead-form input:focus { border-color: var(--six-accent); }
+  #brand-6ix .six-lead-form button {
+    padding: 16px 28px;
+    background: var(--six-accent);
+    color: var(--six-bg);
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Careers */
+  #brand-6ix .six-careers {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 120px 40px;
+    border-top: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-careers-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 60px;
+    align-items: end;
+  }
+  #brand-6ix .six-careers h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  #brand-6ix .six-careers h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--six-accent);
+  }
+  #brand-6ix .six-careers-pitch {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-careers-list {
+    border-top: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-career-row {
+    display: grid;
+    grid-template-columns: 100px 1.5fr 1fr 1fr 1fr 40px;
+    gap: 20px;
+    padding: 28px 12px;
+    border-bottom: 1px solid var(--six-line);
+    align-items: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  #brand-6ix .six-career-row:hover {
+    background: var(--six-bg-card);
+    padding-left: 20px;
+  }
+  #brand-6ix .six-career-num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-career-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  #brand-6ix .six-career-meta {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: var(--six-soft);
+    letter-spacing: 0.05em;
+  }
+  #brand-6ix .six-career-arrow {
+    font-family: 'Geist Mono', monospace;
+    color: var(--six-accent);
+  }
+
+  /* Footer */
+  #brand-6ix .six-footer {
+    background: var(--six-bg-alt);
+    border-top: 1px solid var(--six-line);
+    padding: 80px 40px 32px;
+  }
+  #brand-6ix .six-footer-inner { max-width: 1500px; margin: 0 auto; }
+  #brand-6ix .six-footer-mega {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(100px, 18vw, 280px);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    margin-bottom: 60px;
+    background: linear-gradient(180deg, var(--six-ink) 0%, var(--six-bg-alt) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  #brand-6ix .six-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--six-line);
+    border-bottom: 1px solid var(--six-line);
+  }
+  #brand-6ix .six-footer h5 {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--six-accent);
+    margin-bottom: 20px;
+  }
+  #brand-6ix .six-footer ul { list-style: none; }
+  #brand-6ix .six-footer li {
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--six-soft);
+  }
+  #brand-6ix .six-footer li a { color: var(--six-soft); text-decoration: none; }
+  #brand-6ix .six-footer li a:hover { color: var(--six-accent); }
+  #brand-6ix .six-footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--six-soft);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 900px) {
+    #brand-cfo .cfo-hero,
+    #brand-cfo .cfo-columns,
+    #brand-cfo .cfo-pricing-grid,
+    #brand-cfo .cfo-magnet,
+    #brand-cfo .cfo-careers,
+    #brand-cfo .cfo-footer-top,
+    #brand-ta .ta-hero-footer,
+    #brand-ta .ta-section-head,
+    #brand-ta .ta-services-grid,
+    #brand-ta .ta-estimator-inner,
+    #brand-ta .ta-lead,
+    #brand-ta .ta-careers-head,
+    #brand-ta .ta-footer-grid,
+    #brand-af .af-hero-grid,
+    #brand-af .af-section-head,
+    #brand-af .af-services-grid,
+    #brand-af .af-estimator-inner,
+    #brand-af .af-testimonial,
+    #brand-af .af-jobs,
+    #brand-af .af-footer-top,
+    #brand-6ix .six-hero-main,
+    #brand-6ix .six-cloud-inner,
+    #brand-6ix .six-fees-grid,
+    #brand-6ix .six-lead-inner,
+    #brand-6ix .six-careers-head,
+    #brand-6ix .six-footer-grid {
+      grid-template-columns: 1fr !important;
+      gap: 40px !important;
+    }
+    #brand-cfo .cfo-job,
+    #brand-ta .ta-job,
+    #brand-6ix .six-service-row,
+    #brand-6ix .six-career-row {
+      grid-template-columns: auto 1fr auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============= TAB SWITCHER ============= -->
+<nav class="tab-bar" role="tablist">
+  <button class="tab-btn active" data-target="brand-cfo">The CFO</button>
+  <button class="tab-btn" data-target="brand-ta">The Accounting</button>
+  <button class="tab-btn" data-target="brand-af">AF Accounting</button>
+  <button class="tab-btn" data-target="brand-6ix">6ixFinance</button>
+</nav>
+
+<!-- ============================================================
+     ░░░ BRAND 1 — THE CFO SITE ░░░
+     Editorial / Financial Times inspired
+     ============================================================ -->
+<section id="brand-cfo" class="brand-panel active">
+
+  <div class="cfo-masthead">
+    <span>Vol. XIV · No. 04</span>
+    <span>Fractional CFO & Controllership</span>
+    <span>Monday · April 19, 2026</span>
+  </div>
+
+  <nav class="cfo-nav">
+    <div class="cfo-logo">The CFO</div>
+    <div class="cfo-nav-links">
+      <a href="#">Advisory</a>
+      <a href="#">Power BI</a>
+      <a href="#">KPI Tracking</a>
+      <a href="#">Industries</a>
+      <a href="#">Insights</a>
+      <a href="#">Careers</a>
+    </div>
+    <a href="#" class="cfo-cta">Book a Call</a>
+  </nav>
+
+  <section class="cfo-hero">
+    <div>
+      <div class="cfo-hero-label">Fractional Finance Leadership</div>
+      <h1>The numbers that <em>run your business</em>, without the full-time hire.</h1>
+      <p>We install a modern finance function — board-ready reporting, real-time KPI dashboards, and controllership — for scaling companies between $5M and $50M in revenue.</p>
+      <div class="cfo-hero-actions">
+        <a href="#" class="cfo-btn-primary">Schedule discovery</a>
+        <a href="#" class="cfo-btn-text">See our tiered pricing →</a>
+      </div>
+    </div>
+
+    <div class="cfo-viz-card">
+      <div class="cfo-viz-header">
+        <div>
+          <div class="cfo-viz-title">Q1 Revenue · FY26</div>
+          <div class="cfo-viz-value">$4.28M</div>
+        </div>
+        <div class="cfo-viz-delta">↑ 18.4% YoY</div>
+      </div>
+      <div class="cfo-chart" aria-hidden="true">
+        <div class="cfo-bar" style="height: 40%"></div>
+        <div class="cfo-bar" style="height: 55%"></div>
+        <div class="cfo-bar" style="height: 48%"></div>
+        <div class="cfo-bar" style="height: 72%"></div>
+        <div class="cfo-bar" style="height: 65%"></div>
+        <div class="cfo-bar" style="height: 82%"></div>
+        <div class="cfo-bar" style="height: 70%"></div>
+        <div class="cfo-bar" style="height: 95%"></div>
+        <div class="cfo-bar" style="height: 88%"></div>
+        <div class="cfo-bar" style="height: 100%"></div>
+        <div class="cfo-bar" style="height: 92%"></div>
+        <div class="cfo-bar" style="height: 96%"></div>
+      </div>
+      <div class="cfo-viz-footer">
+        <div>
+          <div class="cfo-viz-stat-label">Gross Margin</div>
+          <div class="cfo-viz-stat-value">64.2%</div>
+        </div>
+        <div>
+          <div class="cfo-viz-stat-label">Burn Rate</div>
+          <div class="cfo-viz-stat-value">$312K</div>
+        </div>
+        <div>
+          <div class="cfo-viz-stat-label">Runway</div>
+          <div class="cfo-viz-stat-value">22 mo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cfo-columns">
+    <div class="cfo-section-label">What We Install</div>
+    <div class="cfo-col">
+      <h3>Board-ready reporting in Power BI.</h3>
+      <p>Monthly management packs, cash flow forecasts, and scenario models — built in Microsoft Power BI and connected to your ERP, billing, and CRM.</p>
+      <div class="cfo-col-meta">01 · Reporting stack</div>
+    </div>
+    <div class="cfo-col">
+      <h3>KPI tracking that leaders actually use.</h3>
+      <p>We architect unit economics, pipeline velocity, and cohort retention dashboards reviewed in weekly leadership cadences — not quarterly surprises.</p>
+      <div class="cfo-col-meta">02 · Operating KPIs</div>
+    </div>
+    <div class="cfo-col">
+      <h3>Integrated time & billing automation.</h3>
+      <p>For service firms, we connect time-tracking tools directly to revenue recognition — eliminating the spreadsheet-to-invoice black hole entirely.</p>
+      <div class="cfo-col-meta">03 · Time & revenue</div>
+    </div>
+  </section>
+
+  <section class="cfo-pricing">
+    <div class="cfo-pricing-header">
+      <h2>Three tiers, <em>one philosophy</em> — finance as a strategic lever.</h2>
+      <p style="font-family: Fraunces, serif; font-size: 18px; line-height: 1.55; color: var(--cfo-muted);">Every engagement begins with a 30-day diagnostic. No long-term contracts. Scale up or down quarterly based on what your business actually needs.</p>
+    </div>
+    <div class="cfo-pricing-grid">
+      <div class="cfo-tier">
+        <div class="cfo-tier-label">Tier I</div>
+        <div class="cfo-tier-name">Controller</div>
+        <div class="cfo-tier-price">$4,800</div>
+        <div class="cfo-tier-period">per month · 20 hrs/week</div>
+        <ul>
+          <li>Monthly close & accruals</li>
+          <li>Cash flow forecasting</li>
+          <li>Audit prep</li>
+          <li>Basic KPI dashboard</li>
+        </ul>
+        <a href="#" class="cfo-btn-primary">Begin engagement</a>
+      </div>
+      <div class="cfo-tier featured">
+        <div class="cfo-tier-label">Tier II · Featured</div>
+        <div class="cfo-tier-name">Fractional CFO</div>
+        <div class="cfo-tier-price">$9,400</div>
+        <div class="cfo-tier-period">per month · full strategic</div>
+        <ul>
+          <li>Board packs & investor prep</li>
+          <li>Power BI full suite</li>
+          <li>Scenario & FP&A modeling</li>
+          <li>Fundraise support</li>
+          <li>Dedicated controller included</li>
+        </ul>
+        <a href="#" class="cfo-btn-primary" style="background: var(--cfo-gold); color: var(--cfo-ink);">Begin engagement</a>
+      </div>
+      <div class="cfo-tier">
+        <div class="cfo-tier-label">Tier III</div>
+        <div class="cfo-tier-name">Project</div>
+        <div class="cfo-tier-price">Custom</div>
+        <div class="cfo-tier-period">fixed-scope · time-boxed</div>
+        <ul>
+          <li>Fundraise diligence</li>
+          <li>M&A transaction support</li>
+          <li>System implementation</li>
+          <li>Interim coverage</li>
+        </ul>
+        <a href="#" class="cfo-btn-primary">Request scope</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cfo-magnet">
+    <div class="cfo-magnet-visual">
+      <div class="cfo-magnet-label">Lead Magnet · PDF · 28pp</div>
+      <h4>The Board-Ready <span>Finance Stack.</span></h4>
+      <div class="cfo-magnet-meta">
+        <span>ISSUE_04</span>
+        <span>APR · 2026</span>
+      </div>
+    </div>
+    <div class="cfo-magnet-content">
+      <h3>A blueprint for the first 90 days of a fractional CFO engagement.</h3>
+      <p>The exact framework we use to assess a company's finance function, install reporting infrastructure, and deliver a board-ready package within one quarter. Free. No fluff.</p>
+      <form class="cfo-form" onsubmit="event.preventDefault()">
+        <input type="email" placeholder="work@email.com" />
+        <button type="submit">Send PDF</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="cfo-careers">
+    <div>
+      <div class="cfo-section-label">Careers</div>
+      <h2>Build finance <em>without a commute.</em></h2>
+      <p style="font-family: Fraunces, serif; font-size: 16px; line-height: 1.6; color: var(--cfo-muted); margin-top: 20px;">A 100% remote team of controllers, senior accountants, and CFOs serving growth-stage companies across North America.</p>
+    </div>
+    <div class="cfo-careers-list">
+      <div class="cfo-job">
+        <span class="cfo-job-num">01 / 06</span>
+        <span class="cfo-job-title">Fractional CFO</span>
+        <span class="cfo-job-meta">Finance · Senior</span>
+        <span class="cfo-job-meta">Remote · Global</span>
+        <span class="cfo-job-arrow">→</span>
+      </div>
+      <div class="cfo-job">
+        <span class="cfo-job-num">02 / 06</span>
+        <span class="cfo-job-title">Senior Controller</span>
+        <span class="cfo-job-meta">Finance · Mid-Senior</span>
+        <span class="cfo-job-meta">Remote · Global</span>
+        <span class="cfo-job-arrow">→</span>
+      </div>
+      <div class="cfo-job">
+        <span class="cfo-job-num">03 / 06</span>
+        <span class="cfo-job-title">FP&A Analyst</span>
+        <span class="cfo-job-meta">Finance · Mid</span>
+        <span class="cfo-job-meta">Remote · Global</span>
+        <span class="cfo-job-arrow">→</span>
+      </div>
+      <div class="cfo-job">
+        <span class="cfo-job-num">04 / 06</span>
+        <span class="cfo-job-title">Power BI Developer</span>
+        <span class="cfo-job-meta">Analytics · Mid</span>
+        <span class="cfo-job-meta">Remote · Global</span>
+        <span class="cfo-job-arrow">→</span>
+      </div>
+      <div class="cfo-job">
+        <span class="cfo-job-num">05 / 06</span>
+        <span class="cfo-job-title">Client Success Lead</span>
+        <span class="cfo-job-meta">Operations · Senior</span>
+        <span class="cfo-job-meta">Remote · Global</span>
+        <span class="cfo-job-arrow">→</span>
+      </div>
+      <div class="cfo-job">
+        <span class="cfo-job-num">06 / 06</span>
+        <span class="cfo-job-title">Staff Accountant</span>
+        <span class="cfo-job-meta">Finance · Junior</span>
+        <span class="cfo-job-meta">Remote · Global</span>
+        <span class="cfo-job-arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cfo-footer">
+    <div class="cfo-footer-inner">
+      <div class="cfo-footer-top">
+        <div>
+          <div class="cfo-footer-logo">The<br><span>CFO.</span></div>
+          <p style="font-family: Fraunces, serif; font-style: italic; font-size: 16px; opacity: 0.7; margin-top: 20px; max-width: 320px;">Fractional finance for companies between early-stage and enterprise.</p>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Fractional CFO</a></li>
+            <li><a href="#">Controllership</a></li>
+            <li><a href="#">Power BI</a></li>
+            <li><a href="#">KPI Design</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Insights</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">Guides</a></li>
+            <li><a href="#">Calculators</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cfo-footer-bottom">
+        <span>© 2026 The CFO Site · All rights reserved</span>
+        <span>thecfo.site</span>
+      </div>
+    </div>
+  </footer>
+</section>
+
+
+<!-- ============================================================
+     ░░░ BRAND 2 — THE ACCOUNTING SITE ░░░
+     Ultra-minimal Swiss
+     ============================================================ -->
+<section id="brand-ta" class="brand-panel">
+
+  <nav class="ta-nav">
+    <div class="ta-logo">
+      <span class="ta-logo-mark"></span>
+      <span>The Accounting.</span>
+    </div>
+    <div class="ta-nav-center">
+      <a href="#">Bookkeeping</a>
+      <a href="#">Sales Tax</a>
+      <a href="#">Payroll</a>
+      <a href="#">Pricing</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="ta-nav-right">
+      <a href="#">Sign in</a>
+      <a href="#" class="ta-nav-cta">Get started →</a>
+    </div>
+  </nav>
+
+  <section class="ta-hero">
+    <div class="ta-hero-meta">
+      <span>→ 01 · The Accounting</span>
+      <span>Est. 2019</span>
+      <span>Serving 400+ businesses</span>
+      <span>Non-Quebec compliance</span>
+    </div>
+    <h1>
+      Books.<br>
+      <span class="ta-outline">Closed.</span><br>
+      Monthly.
+    </h1>
+    <div class="ta-hero-footer">
+      <p class="ta-hero-lede">High-volume compliance for Canadian businesses outside Quebec. Bookkeeping, sales tax, and payroll — done right, done on time, done at scale.</p>
+      <div>
+        <div class="ta-hero-stat-label">Books closed monthly</div>
+        <div class="ta-hero-stat-value">1,240+</div>
+      </div>
+      <div>
+        <div class="ta-hero-stat-label">Avg. close time</div>
+        <div class="ta-hero-stat-value">6 days</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ta-services">
+    <div class="ta-section-head">
+      <div class="ta-section-tag">/ 02 — Services</div>
+      <h2>Three services.<br>Built for volume.</h2>
+    </div>
+    <div class="ta-services-grid">
+      <div class="ta-service">
+        <div class="ta-service-num">01 / Bookkeeping</div>
+        <h3>Monthly close, every time.</h3>
+        <p>Automated bank feeds, categorization, reconciliation, and a clean trial balance delivered between the 5th and 7th business day of every month. Zero exceptions.</p>
+        <div class="ta-service-arrow">→</div>
+      </div>
+      <div class="ta-service">
+        <div class="ta-service-num">02 / Sales Tax</div>
+        <h3>GST, HST & provincial filings.</h3>
+        <p>Registration, tracking, and filing across every Canadian jurisdiction outside Quebec. Quarterly or annual filings handled, receipts archived, nothing missed.</p>
+        <div class="ta-service-arrow">→</div>
+      </div>
+      <div class="ta-service">
+        <div class="ta-service-num">03 / Payroll</div>
+        <h3>Bi-weekly runs, T4s, ROEs.</h3>
+        <p>Full-stack payroll for companies with 2 to 250 employees. Source deductions, benefits, year-end T4s, and record of employment filings — all handled.</p>
+        <div class="ta-service-arrow">→</div>
+      </div>
+      <div class="ta-service">
+        <div class="ta-service-num">04 / Year-End</div>
+        <h3>Corporate tax prep.</h3>
+        <p>T2 preparation, notice-to-reader financial statements, and CRA correspondence. Filed on time, every year, with clean working papers for your auditor.</p>
+        <div class="ta-service-arrow">→</div>
+      </div>
+      <div class="ta-service">
+        <div class="ta-service-num">05 / AP/AR</div>
+        <h3>Accounts payable & receivable.</h3>
+        <p>Bill pay workflows, invoice issuance, collection follow-ups, and cash application. We run the entire transactional layer of your finance team.</p>
+        <div class="ta-service-arrow">→</div>
+      </div>
+      <div class="ta-service">
+        <div class="ta-service-num">06 / Advisory</div>
+        <h3>Light-touch CFO guidance.</h3>
+        <p>Monthly review calls, budget tracking, and KPI reporting. When you need strategy without the weight of a full fractional CFO engagement.</p>
+        <div class="ta-service-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ta-estimator">
+    <div class="ta-estimator-inner">
+      <div class="ta-estimator-left">
+        <div class="ta-section-tag">/ 03 — Fee estimator</div>
+        <h2>Your monthly fee in 30 seconds.</h2>
+        <p>Answer three questions. Get a real number. No sales call, no ambiguity. Transparent pricing is how we win — and how we stay honest about what your books actually require.</p>
+      </div>
+      <div class="ta-estimator-panel">
+        <div class="ta-est-row">
+          <div class="ta-est-row-label">01 — Monthly transactions</div>
+          <div class="ta-est-options">
+            <div class="ta-est-opt" data-group="tx" data-price="299">0–100</div>
+            <div class="ta-est-opt selected" data-group="tx" data-price="499">100–500</div>
+            <div class="ta-est-opt" data-group="tx" data-price="799">500–1k</div>
+            <div class="ta-est-opt" data-group="tx" data-price="1299">1k+</div>
+          </div>
+        </div>
+        <div class="ta-est-row">
+          <div class="ta-est-row-label">02 — Add payroll?</div>
+          <div class="ta-est-options">
+            <div class="ta-est-opt" data-group="py" data-price="0">No</div>
+            <div class="ta-est-opt selected" data-group="py" data-price="199">1–10 employees</div>
+            <div class="ta-est-opt" data-group="py" data-price="399">11–50</div>
+            <div class="ta-est-opt" data-group="py" data-price="699">50+</div>
+          </div>
+        </div>
+        <div class="ta-est-row">
+          <div class="ta-est-row-label">03 — Sales tax filings</div>
+          <div class="ta-est-options">
+            <div class="ta-est-opt selected" data-group="tax" data-price="0">Quarterly</div>
+            <div class="ta-est-opt" data-group="tax" data-price="149">Monthly</div>
+            <div class="ta-est-opt" data-group="tax" data-price="0">Annual</div>
+            <div class="ta-est-opt" data-group="tax" data-price="249">Multi-prov.</div>
+          </div>
+        </div>
+        <div class="ta-est-total">
+          <div class="ta-est-total-label">Estimated monthly</div>
+          <div class="ta-est-total-value">$<span id="ta-total">698</span><small>/mo</small></div>
+        </div>
+        <button class="ta-est-submit">Lock this rate →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ta-marquee">
+    <div class="ta-marquee-track">
+      <span class="ta-marquee-item">Clean books</span>
+      <span class="ta-marquee-item">Clear pricing</span>
+      <span class="ta-marquee-item">On time, always</span>
+      <span class="ta-marquee-item">Cloud-first</span>
+      <span class="ta-marquee-item">Remote-built</span>
+      <span class="ta-marquee-item">Clean books</span>
+      <span class="ta-marquee-item">Clear pricing</span>
+      <span class="ta-marquee-item">On time, always</span>
+      <span class="ta-marquee-item">Cloud-first</span>
+      <span class="ta-marquee-item">Remote-built</span>
+    </div>
+  </section>
+
+  <section class="ta-lead">
+    <div class="ta-lead-visual">
+      <div class="ta-lead-tag">Download · PDF · Free</div>
+      <h3>The <em>compliance</em> checklist.</h3>
+      <div class="ta-lead-footer">
+        <span>42 items</span>
+        <span>CA / 2026</span>
+      </div>
+    </div>
+    <div class="ta-lead-content">
+      <h2>42 items every Canadian business outside Quebec should have on file.</h2>
+      <p>A practical, no-nonsense checklist of every filing, registration, and piece of documentation your business needs to stay audit-ready year-round.</p>
+      <form class="ta-lead-form" onsubmit="event.preventDefault()">
+        <input type="email" placeholder="you@company.com" />
+        <button type="submit">Download</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="ta-careers">
+    <div class="ta-careers-inner">
+      <div class="ta-careers-head">
+        <h2>Work<br>from <em>anywhere.</em></h2>
+        <p class="ta-careers-pitch">We're a distributed team of bookkeepers, staff accountants, and operations leads working from home offices across three continents. No commute, no cubicle, no 9-to-5.</p>
+      </div>
+      <div class="ta-jobs-list">
+        <div class="ta-job">
+          <span class="ta-job-num">01 — 04</span>
+          <span class="ta-job-title">Senior Bookkeeper</span>
+          <span class="ta-job-meta">Full-time · Remote</span>
+          <span class="ta-job-meta">$55k–75k CAD</span>
+          <span class="ta-job-arrow">→</span>
+        </div>
+        <div class="ta-job">
+          <span class="ta-job-num">02 — 04</span>
+          <span class="ta-job-title">Payroll Specialist</span>
+          <span class="ta-job-meta">Full-time · Remote</span>
+          <span class="ta-job-meta">$50k–65k CAD</span>
+          <span class="ta-job-arrow">→</span>
+        </div>
+        <div class="ta-job">
+          <span class="ta-job-num">03 — 04</span>
+          <span class="ta-job-title">Client Onboarding Lead</span>
+          <span class="ta-job-meta">Full-time · Remote</span>
+          <span class="ta-job-meta">$60k–80k CAD</span>
+          <span class="ta-job-arrow">→</span>
+        </div>
+        <div class="ta-job">
+          <span class="ta-job-num">04 — 04</span>
+          <span class="ta-job-title">Tax Preparer (T2)</span>
+          <span class="ta-job-meta">Seasonal · Remote</span>
+          <span class="ta-job-meta">Contract</span>
+          <span class="ta-job-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ta-footer">
+    <div class="ta-footer-inner">
+      <div class="ta-footer-mega">The<br>Accounting<em>.</em></div>
+      <div class="ta-footer-grid">
+        <div>
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Bookkeeping</a></li>
+            <li><a href="#">Sales Tax</a></li>
+            <li><a href="#">Payroll</a></li>
+            <li><a href="#">Year-End</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">Guides</a></li>
+            <li><a href="#">Checklists</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Help</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ta-footer-bottom">
+        <span>© 2026 · theaccounting.site</span>
+        <span>Built for volume. Tuned for speed.</span>
+      </div>
+    </div>
+  </footer>
+</section>
+
+
+<!-- ============================================================
+     ░░░ BRAND 3 — AF ACCOUNTING ░░░
+     Quebec modernism · bilingual
+     ============================================================ -->
+<section id="brand-af" class="brand-panel">
+
+  <div class="af-lang-bar">
+    <span>AF Accounting · Québec compliance specialists</span>
+    <div class="af-lang-toggle">
+      <button class="active">EN</button>
+      <button>FR</button>
+    </div>
+  </div>
+
+  <nav class="af-nav">
+    <div class="af-logo">
+      <span class="af-logo-mark"></span>
+      <span>AF Accounting</span>
+    </div>
+    <div class="af-nav-links">
+      <a href="#">Services</a>
+      <a href="#">Québec Tax</a>
+      <a href="#">Estimator</a>
+      <a href="#">Equipe</a>
+      <a href="#">Contact</a>
+    </div>
+    <a href="#" class="af-nav-cta">Commencer →</a>
+  </nav>
+
+  <section class="af-hero">
+    <div class="af-hero-grid">
+      <div>
+        <div class="af-hero-tag">Québec · Bilingual · Certified</div>
+        <h1>Comptabilité conçue pour le <span>Québec.</span></h1>
+        <p>Revenu Québec compliance, bilingual books, TPS/TVQ filings, and CNESST payroll — done by a firm that operates fluently in both languages, from Montréal to Rimouski.</p>
+        <div class="af-hero-actions">
+          <a href="#" class="af-btn-primary">Book consultation <span>→</span></a>
+          <a href="#" class="af-btn-secondary">Estimer mes frais</a>
+        </div>
+      </div>
+      <div class="af-hero-visual">
+        <div class="af-visual-top">
+          <span>QC · 2026</span>
+          <span>EN / FR</span>
+        </div>
+        <div class="af-visual-center">
+          <div class="af-fleur">❋</div>
+          <div class="af-fleur">AF</div>
+          <div class="af-fleur">❋</div>
+        </div>
+        <div class="af-visual-bottom">
+          <span>Québec<br><em style="color: var(--af-accent); font-style: italic;">compliant.</em></span>
+          <small>TPS · TVQ · CNESST · T4 · RL-1</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-bilingual">
+    <div class="af-bilingual-track">
+      <span>Comptabilité moderne</span>
+      <span>Modern accounting</span>
+      <span>Pour le Québec</span>
+      <span>Built for Québec</span>
+      <span>TPS · TVQ · Payroll</span>
+      <span>Bilingue · Bilingual</span>
+      <span>Comptabilité moderne</span>
+      <span>Modern accounting</span>
+      <span>Pour le Québec</span>
+      <span>Built for Québec</span>
+      <span>TPS · TVQ · Payroll</span>
+      <span>Bilingue · Bilingual</span>
+    </div>
+  </section>
+
+  <section class="af-services">
+    <div class="af-section-head">
+      <div>
+        <div class="af-section-tag">— Services</div>
+        <h2>Québec-specific compliance, <em>fully handled.</em></h2>
+      </div>
+      <p>We focus exclusively on businesses operating in or selling into Québec. That specialization means faster filings, cleaner books, and zero confusion about which rules apply when.</p>
+    </div>
+    <div class="af-services-grid">
+      <div class="af-service">
+        <div class="af-service-icon">❋</div>
+        <div>
+          <h3>TPS / TVQ Filings</h3>
+          <p>Federal and Québec sales tax registration, tracking, and filing. Quarterly or annual schedules, prepared by specialists who know RQ's exact formats.</p>
+        </div>
+      </div>
+      <div class="af-service">
+        <div class="af-service-icon">◆</div>
+        <div>
+          <h3>CNESST & Payroll</h3>
+          <p>Bilingual payroll runs, RL-1 and T4 preparation, CNESST premium calculations, and DAS remittances. Everything your Québec team requires — done on time.</p>
+        </div>
+      </div>
+      <div class="af-service">
+        <div class="af-service-icon">◇</div>
+        <div>
+          <h3>Corporate Tax (CO-17)</h3>
+          <p>Provincial corporate return preparation alongside your federal T2 filing. Notice-to-reader statements prepared in both English and French.</p>
+        </div>
+      </div>
+      <div class="af-service">
+        <div class="af-service-icon">●</div>
+        <div>
+          <h3>Bilingual Bookkeeping</h3>
+          <p>Monthly close with invoicing, statements, and reports available in either language. Your team works in French; your investors read in English.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-estimator">
+    <div class="af-estimator-inner">
+      <div>
+        <div style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; margin-bottom: 16px;">— Fee estimator</div>
+        <h2>Calculate your monthly fee <em>en français ou en anglais.</em></h2>
+        <p>Transparent, à la carte pricing. Answer three quick questions and see your monthly rate — before a single call.</p>
+      </div>
+      <div class="af-est-panel">
+        <div class="af-est-row">
+          <label>Business size / Taille de l'entreprise</label>
+          <div class="af-est-opts">
+            <div class="af-est-opt" data-group="sz" data-price="349">Solo</div>
+            <div class="af-est-opt selected" data-group="sz" data-price="649">Small (2–15)</div>
+            <div class="af-est-opt" data-group="sz" data-price="1199">Mid (15+)</div>
+          </div>
+        </div>
+        <div class="af-est-row">
+          <label>TPS/TVQ filing frequency</label>
+          <div class="af-est-opts">
+            <div class="af-est-opt" data-group="fr" data-price="0">Annual</div>
+            <div class="af-est-opt selected" data-group="fr" data-price="149">Quarterly</div>
+            <div class="af-est-opt" data-group="fr" data-price="299">Monthly</div>
+          </div>
+        </div>
+        <div class="af-est-row">
+          <label>Payroll / Paie</label>
+          <div class="af-est-opts">
+            <div class="af-est-opt" data-group="pa" data-price="0">None</div>
+            <div class="af-est-opt selected" data-group="pa" data-price="199">1–10 emp.</div>
+            <div class="af-est-opt" data-group="pa" data-price="449">10+ emp.</div>
+          </div>
+        </div>
+        <div class="af-est-total">
+          <div class="af-est-total-label">Monthly / Mensuel</div>
+          <div class="af-est-total-value">$<span id="af-total">997</span><small> CAD</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-testimonial">
+    <div>
+      <div class="af-quote-mark">"</div>
+      <div class="af-quote">AF Accounting handles our <em>TPS, TVQ, and bilingual payroll</em> without us ever having to translate a thing. Best compliance partner we've ever worked with.</div>
+      <div class="af-quote-author">
+        <div class="af-avatar">ML</div>
+        <div>
+          <div class="af-quote-author-name">Marie-Claude Lévesque</div>
+          <div class="af-quote-author-role">CFO, Atelier Laurier · Montréal</div>
+        </div>
+      </div>
+    </div>
+    <div class="af-testimonial-visual">
+      <div class="af-tv-label">Case Study · 2025</div>
+      <div class="af-tv-headline">From late filings to <em>zero backlog</em> in 60 days.</div>
+      <div class="af-tv-label">Atelier Laurier · Montréal · 42 employees</div>
+    </div>
+  </section>
+
+  <section class="af-careers">
+    <div class="af-careers-inner">
+      <div class="af-careers-head">
+        <h2>Rejoignez une équipe <em>100% à distance.</em></h2>
+        <p>A bilingual remote team serving Québec businesses from wherever you happen to live. If you speak French and accounting, we should talk.</p>
+      </div>
+      <div class="af-jobs">
+        <div class="af-job-card">
+          <div>
+            <h3>Comptable Senior (CPA)</h3>
+            <div class="af-job-card-meta">Temps plein · Télétravail · Bilingue requis</div>
+          </div>
+          <div class="af-job-card-arrow">→</div>
+        </div>
+        <div class="af-job-card">
+          <div>
+            <h3>Specialist TPS/TVQ</h3>
+            <div class="af-job-card-meta">Full-time · Remote · French required</div>
+          </div>
+          <div class="af-job-card-arrow">→</div>
+        </div>
+        <div class="af-job-card">
+          <div>
+            <h3>Technicien Comptable</h3>
+            <div class="af-job-card-meta">Temps plein · Télétravail · Québec</div>
+          </div>
+          <div class="af-job-card-arrow">→</div>
+        </div>
+        <div class="af-job-card">
+          <div>
+            <h3>Payroll Specialist (CNESST)</h3>
+            <div class="af-job-card-meta">Full-time · Remote · Bilingual</div>
+          </div>
+          <div class="af-job-card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="af-footer">
+    <div class="af-footer-inner">
+      <div class="af-footer-top">
+        <div>
+          <div class="af-footer-brand">AF<br><em>Accounting.</em></div>
+          <div class="af-footer-brand-sub">Québec compliance · Bilingual · 100% remote</div>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">TPS / TVQ</a></li>
+            <li><a href="#">Payroll</a></li>
+            <li><a href="#">CO-17</a></li>
+            <li><a href="#">Bookkeeping</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Entreprise</h5>
+          <ul>
+            <li><a href="#">À propos</a></li>
+            <li><a href="#">Équipe</a></li>
+            <li><a href="#">Carrières</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">Guide PDF</a></li>
+            <li><a href="#">Calculator</a></li>
+            <li><a href="#">Blogue</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="af-footer-bottom">
+        <span>© 2026 AF Accounting · afaccounting.ca</span>
+        <span>Fait avec soin au Québec</span>
+      </div>
+    </div>
+  </footer>
+</section>
+
+
+<!-- ============================================================
+     ░░░ BRAND 4 — 6ixFinance ░░░
+     Dark institutional fintech
+     ============================================================ -->
+<section id="brand-6ix" class="brand-panel">
+
+  <nav class="six-nav">
+    <div class="six-logo">
+      <span class="six-logo-mark">6</span>
+      <span>ixFinance</span>
+    </div>
+    <div class="six-nav-links">
+      <a href="#">Institutional</a>
+      <a href="#">Cloud Migration</a>
+      <a href="#">SEC Reporting</a>
+      <a href="#">Public Co.</a>
+      <a href="#">Insights</a>
+    </div>
+    <div class="six-nav-right">
+      <div class="six-ticker">
+        <span class="six-ticker-dot"></span>
+        <span>MARKETS OPEN</span>
+      </div>
+      <a href="#" class="six-nav-cta">Request access</a>
+    </div>
+  </nav>
+
+  <section class="six-hero">
+    <div class="six-hero-top">
+      <div class="six-hero-top-item">
+        <span class="six-hero-top-label">S&P/TSX</span>
+        <span class="six-hero-top-value up">+1.24%</span>
+      </div>
+      <div class="six-hero-top-item">
+        <span class="six-hero-top-label">CAD/USD</span>
+        <span class="six-hero-top-value">0.7384</span>
+      </div>
+      <div class="six-hero-top-item">
+        <span class="six-hero-top-label">BoC Rate</span>
+        <span class="six-hero-top-value">2.75%</span>
+      </div>
+      <div class="six-hero-top-item">
+        <span class="six-hero-top-label">Clients · Public Co.</span>
+        <span class="six-hero-top-value up">42 active</span>
+      </div>
+    </div>
+
+    <div class="six-hero-main">
+      <div>
+        <div class="six-hero-label">
+          <span style="width: 6px; height: 6px; background: var(--six-accent); border-radius: 50%;"></span>
+          Institutional-grade finance, built in the cloud
+        </div>
+        <h1>Finance for <em>public</em> companies, rebuilt in the cloud.</h1>
+        <p>Specialized advisory, SOX-ready reporting, and cloud migration for TSX-listed and cross-listed companies. We move your finance stack off legacy infrastructure — without disrupting the close.</p>
+        <div class="six-hero-actions">
+          <a href="#" class="six-btn-primary">Request engagement <span>→</span></a>
+          <a href="#" class="six-btn-secondary">Download thesis</a>
+        </div>
+      </div>
+
+      <div class="six-hero-card">
+        <div class="six-card-head">
+          <span class="six-card-head-label">Cloud Migration · Q1 26</span>
+          <span class="six-card-head-value">● Live</span>
+        </div>
+        <div class="six-card-big">94.2<small style="font-size: 36px; color: var(--six-soft); font-family: 'Space Grotesk'; font-style: normal;">%</small></div>
+        <div class="six-card-sub">System migration progress · NetSuite → Cloud ERP</div>
+        <svg class="six-sparkline" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 60 L 40 50 L 80 55 L 120 42 L 160 38 L 200 30 L 240 28 L 280 20 L 320 15 L 360 10 L 400 5"
+            fill="none" stroke="var(--six-accent)" stroke-width="2" stroke-linecap="round" />
+          <path d="M 0 60 L 40 50 L 80 55 L 120 42 L 160 38 L 200 30 L 240 28 L 280 20 L 320 15 L 360 10 L 400 5 L 400 80 L 0 80 Z"
+            fill="url(#six-grad)" opacity="0.2" />
+          <defs>
+            <linearGradient id="six-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#b8ff5c" />
+              <stop offset="100%" stop-color="#b8ff5c" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="six-card-stats">
+          <div class="six-card-stat">
+            <div class="six-card-stat-label">Modules live</div>
+            <div class="six-card-stat-value">14 / 15</div>
+          </div>
+          <div class="six-card-stat">
+            <div class="six-card-stat-label">Close days</div>
+            <div class="six-card-stat-value">4.2</div>
+          </div>
+          <div class="six-card-stat">
+            <div class="six-card-stat-label">Go-live</div>
+            <div class="six-card-stat-value">Jun 01</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="six-services">
+    <div class="six-section-head">
+      <div>
+        <div class="six-section-label">/ 01 — Services</div>
+        <h2>Specialized services for <em>public-company finance.</em></h2>
+      </div>
+      <div class="six-section-arrow">SCROLL ↓</div>
+    </div>
+    <div class="six-services-list">
+      <div class="six-service-row">
+        <span class="six-service-num">01 / 05</span>
+        <span class="six-service-title">Cloud <em>migration.</em></span>
+        <span class="six-service-desc">Move from legacy ERP to modern cloud-native infrastructure without missing a close. We run parallel systems, cut over cleanly, and document every mapping.</span>
+        <span class="six-service-tag">12–20 weeks</span>
+        <span class="six-service-arrow">→</span>
+      </div>
+      <div class="six-service-row">
+        <span class="six-service-num">02 / 05</span>
+        <span class="six-service-title">SEC & TSX <em>reporting.</em></span>
+        <span class="six-service-desc">10-K, 10-Q, MD&A, and 40-F preparation. XBRL tagging, edgar filings, and cross-border compliance — all handled in-house by US-CPA and CPA Canada-dual-credentialed staff.</span>
+        <span class="six-service-tag">Per-filing</span>
+        <span class="six-service-arrow">→</span>
+      </div>
+      <div class="six-service-row">
+        <span class="six-service-num">03 / 05</span>
+        <span class="six-service-title">SOX <em>controls.</em></span>
+        <span class="six-service-desc">Design, document, and test internal controls over financial reporting. ITGC reviews, key-control walkthroughs, and remediation plans ready for your external auditor.</span>
+        <span class="six-service-tag">Annual</span>
+        <span class="six-service-arrow">→</span>
+      </div>
+      <div class="six-service-row">
+        <span class="six-service-num">04 / 05</span>
+        <span class="six-service-title">Institutional <em>reporting.</em></span>
+        <span class="six-service-desc">Investor decks, board packages, and quarterly earnings releases. Modeled, sourced, and designed to institutional-grade standards — the kind analysts actually read.</span>
+        <span class="six-service-tag">Quarterly</span>
+        <span class="six-service-arrow">→</span>
+      </div>
+      <div class="six-service-row">
+        <span class="six-service-num">05 / 05</span>
+        <span class="six-service-title">IPO <em>readiness.</em></span>
+        <span class="six-service-desc">Pre-IPO diligence, S-1 drafting support, audit preparation, and comfort letter orchestration. For companies 12–18 months from a public listing.</span>
+        <span class="six-service-tag">6–12 mo.</span>
+        <span class="six-service-arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="six-cloud">
+    <div class="six-cloud-inner">
+      <div>
+        <div class="six-section-label">/ 02 — Process</div>
+        <h2>Five steps, <em>zero disruption.</em></h2>
+        <p>Our migration playbook has been run across 40+ public-company engagements. The close never slips. The controls never gap.</p>
+        <div class="six-cloud-steps">
+          <div class="six-cloud-step">
+            <div class="six-cloud-step-num">I</div>
+            <div>
+              <div class="six-cloud-step-title">Discovery & mapping</div>
+              <div class="six-cloud-step-desc">Full inventory of current stack, chart of accounts, and control matrix.</div>
+            </div>
+          </div>
+          <div class="six-cloud-step">
+            <div class="six-cloud-step-num">II</div>
+            <div>
+              <div class="six-cloud-step-title">Parallel run</div>
+              <div class="six-cloud-step-desc">Two closes, side-by-side. Reconcile to the penny before cutover.</div>
+            </div>
+          </div>
+          <div class="six-cloud-step">
+            <div class="six-cloud-step-num">III</div>
+            <div>
+              <div class="six-cloud-step-title">Cutover & go-live</div>
+              <div class="six-cloud-step-desc">Single weekend switchover. Monday morning, the new system is the only system.</div>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="six-btn-secondary">See full playbook <span>→</span></a>
+      </div>
+      <div class="six-cloud-visual">
+        <div class="six-cloud-visual-header">
+          <span>MIGRATION MATRIX</span>
+          <span>LIVE</span>
+        </div>
+        <div class="six-cloud-grid" id="six-grid">
+          <!-- 64 cells generated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="six-fees">
+    <div class="six-fees-head">
+      <div class="six-section-label">/ 03 — Engagement tiers</div>
+      <h2>Institutional pricing. <em>Transparent scope.</em></h2>
+    </div>
+    <div class="six-fees-grid">
+      <div class="six-fee">
+        <div class="six-fee-name">Project</div>
+        <div class="six-fee-price">$<em>48k</em><small> / engagement</small></div>
+        <div class="six-fee-desc">Fixed-scope work: one-time migration, SOX remediation, or filing preparation.</div>
+        <ul>
+          <li>Single workstream</li>
+          <li>12-week timeline</li>
+          <li>Weekly reporting</li>
+          <li>Handoff documentation</li>
+        </ul>
+        <a href="#" class="six-fee-btn">Request scope</a>
+      </div>
+      <div class="six-fee featured">
+        <div class="six-fee-name">Retained</div>
+        <div class="six-fee-price">$<em>18k</em><small> / month</small></div>
+        <div class="six-fee-desc">Ongoing finance advisory and quarterly reporting support for listed companies.</div>
+        <ul>
+          <li>Dedicated engagement team</li>
+          <li>Quarterly earnings support</li>
+          <li>Board-pack preparation</li>
+          <li>Unlimited advisory calls</li>
+          <li>Priority migration support</li>
+        </ul>
+        <a href="#" class="six-fee-btn">Begin engagement</a>
+      </div>
+      <div class="six-fee">
+        <div class="six-fee-name">Enterprise</div>
+        <div class="six-fee-price">Custom</div>
+        <div class="six-fee-desc">Full-spectrum finance function for multi-entity public companies and groups.</div>
+        <ul>
+          <li>Multi-entity coverage</li>
+          <li>Cross-border filings</li>
+          <li>IPO readiness</li>
+          <li>M&A integration</li>
+        </ul>
+        <a href="#" class="six-fee-btn">Schedule call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="six-lead">
+    <div class="six-lead-inner">
+      <div class="six-lead-visual">
+        <div class="six-lead-tag">WHITEPAPER · 42 PAGES</div>
+        <div class="six-lead-title">Cloud<br>migration<br>for listed<br>companies.</div>
+        <div class="six-lead-meta">
+          <span>Q2 · 2026</span>
+          <span>Institutional</span>
+        </div>
+      </div>
+      <div class="six-lead-content">
+        <h2>The 2026 <em>cloud migration</em> playbook for TSX-listed finance teams.</h2>
+        <p>Forty-two pages on what we've learned running migrations for public companies — from chart-of-account mapping to SOX documentation to the Monday-morning cutover checklist.</p>
+        <form class="six-lead-form" onsubmit="event.preventDefault()">
+          <input type="email" placeholder="name@firm.com" />
+          <button type="submit">Download PDF</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="six-careers">
+    <div class="six-careers-head">
+      <div>
+        <div class="six-section-label">/ 04 — Careers</div>
+        <h2>Build the finance stack <em>public companies</em> run on.</h2>
+      </div>
+      <p class="six-careers-pitch">We're a distributed firm of US-CPA, CPA Canada, and dual-credentialed professionals working remotely across North America. Public-company experience required. Fully remote, senior-heavy, and unreasonably well-paid.</p>
+    </div>
+    <div class="six-careers-list">
+      <div class="six-career-row">
+        <span class="six-career-num">/ 01</span>
+        <span class="six-career-title">Senior Manager · SEC Reporting</span>
+        <span class="six-career-meta">FULL-TIME</span>
+        <span class="six-career-meta">REMOTE · NA</span>
+        <span class="six-career-meta">$180k–220k USD</span>
+        <span class="six-career-arrow">→</span>
+      </div>
+      <div class="six-career-row">
+        <span class="six-career-num">/ 02</span>
+        <span class="six-career-title">Director · Cloud Migration</span>
+        <span class="six-career-meta">FULL-TIME</span>
+        <span class="six-career-meta">REMOTE · NA</span>
+        <span class="six-career-meta">$210k–260k USD</span>
+        <span class="six-career-arrow">→</span>
+      </div>
+      <div class="six-career-row">
+        <span class="six-career-num">/ 03</span>
+        <span class="six-career-title">SOX Lead</span>
+        <span class="six-career-meta">FULL-TIME</span>
+        <span class="six-career-meta">REMOTE · NA</span>
+        <span class="six-career-meta">$150k–180k USD</span>
+        <span class="six-career-arrow">→</span>
+      </div>
+      <div class="six-career-row">
+        <span class="six-career-num">/ 04</span>
+        <span class="six-career-title">Senior Associate · IPO Advisory</span>
+        <span class="six-career-meta">FULL-TIME</span>
+        <span class="six-career-meta">REMOTE · NA</span>
+        <span class="six-career-meta">$130k–160k USD</span>
+        <span class="six-career-arrow">→</span>
+      </div>
+      <div class="six-career-row">
+        <span class="six-career-num">/ 05</span>
+        <span class="six-career-title">Fractional CFO · Public Co.</span>
+        <span class="six-career-meta">CONTRACT</span>
+        <span class="six-career-meta">REMOTE · NA</span>
+        <span class="six-career-meta">Day rate</span>
+        <span class="six-career-arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="six-footer">
+    <div class="six-footer-inner">
+      <div class="six-footer-mega">6ixFinance.</div>
+      <div class="six-footer-grid">
+        <div>
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Cloud Migration</a></li>
+            <li><a href="#">SEC Reporting</a></li>
+            <li><a href="#">SOX</a></li>
+            <li><a href="#">IPO Readiness</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Team</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Insights</h5>
+          <ul>
+            <li><a href="#">Whitepapers</a></li>
+            <li><a href="#">Research</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Newsletter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Compliance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Bluesky</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Press kit</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="six-footer-bottom">
+        <span>© 2026 6ixFinance Inc. · Toronto · 6ixfinance.com</span>
+        <span>Built cloud-first. Remote-native.</span>
+      </div>
+    </div>
+  </footer>
+
+</section>
+
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.brand-panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.target;
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      panels.forEach(p => p.classList.toggle('active', p.id === target));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // TA Estimator
+  (function() {
+    const opts = document.querySelectorAll('#brand-ta .ta-est-opt');
+    const total = document.getElementById('ta-total');
+    opts.forEach(opt => {
+      opt.addEventListener('click', () => {
+        const group = opt.dataset.group;
+        document.querySelectorAll(`#brand-ta .ta-est-opt[data-group="${group}"]`).forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        recalcTA();
+      });
+    });
+    function recalcTA() {
+      let sum = 0;
+      document.querySelectorAll('#brand-ta .ta-est-opt.selected').forEach(o => {
+        sum += parseInt(o.dataset.price || 0);
+      });
+      total.textContent = sum.toLocaleString();
+    }
+  })();
+
+  // AF Estimator
+  (function() {
+    const opts = document.querySelectorAll('#brand-af .af-est-opt');
+    const total = document.getElementById('af-total');
+    opts.forEach(opt => {
+      opt.addEventListener('click', () => {
+        const group = opt.dataset.group;
+        document.querySelectorAll(`#brand-af .af-est-opt[data-group="${group}"]`).forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        recalcAF();
+      });
+    });
+    function recalcAF() {
+      let sum = 0;
+      document.querySelectorAll('#brand-af .af-est-opt.selected').forEach(o => {
+        sum += parseInt(o.dataset.price || 0);
+      });
+      total.textContent = sum.toLocaleString();
+    }
+  })();
+
+  // AF language toggle
+  document.querySelectorAll('#brand-af .af-lang-toggle button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#brand-af .af-lang-toggle button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+
+  // 6ix cloud migration grid
+  (function() {
+    const grid = document.getElementById('six-grid');
+    if (!grid) return;
+    const activeIndices = [0, 3, 5, 8, 9, 12, 14, 17, 19, 22, 24, 27, 29, 32, 35, 38, 41, 43, 46, 49, 52, 55, 58, 61];
+    const midIndices = [1, 4, 7, 11, 13, 16, 18, 21, 23, 26, 30, 33, 37, 40, 44, 47, 50, 53, 57, 60];
+    for (let i = 0; i < 64; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'six-cloud-cell';
+      if (activeIndices.includes(i)) {
+        cell.classList.add('active');
+        cell.style.animationDelay = (i * 0.08) + 's';
+      } else if (midIndices.includes(i)) {
+        cell.classList.add('mid');
+      }
+      grid.appendChild(cell);
+    }
+  })();
+</script>
+
+</body>
+</html>
